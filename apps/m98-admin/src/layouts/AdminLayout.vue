@@ -2,7 +2,7 @@
   <div class="admin-shell">
     <aside class="sidebar">
       <div class="brand">
-        <img src="/D-Music-icons/logo.svg" alt="M98 品牌标识" />
+        <img src="/yyc3-musai/logo.svg" alt="M98 品牌标识" />
         <div class="brand-text">
           <strong>M98 Admin</strong>
           <span>YanYuCloudCube™</span>
