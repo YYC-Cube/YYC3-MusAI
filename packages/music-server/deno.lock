@@ -22,7 +22,7 @@
     "npm:pg@^8.13.1": "8.13.1",
     "npm:prisma@7.10.1": "7.10.1_typescript@5.9.3_@types+node@22.20.5_@types+react@19.3.0_react@19.3.1_react-dom@19.3.1__react@19.3.1",
     "npm:typescript@^5.9.3": "5.9.3",
-    "npm:ws@8.22.2": "8.22.2",
+    "npm:ws@8.23.0": "8.23.0",
     "npm:zod@3.23.8": "3.23.8",
     "npm:zod@^4.6.6": "4.6.7"
   },
@@ -1008,8 +1008,8 @@
       ],
       "bin": true
     },
-    "ws@8.22.2": {
-      "integrity": "sha512-/rEZ2ejown2N5gxVTHUu9bVVC7ttu0/Tgzf5hbTOixR3Fs7mbbXgn2DbdbcKgJOmpQMtrIUWivtYuVMnp/W/yA=="
+    "ws@8.23.0": {
+      "integrity": "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ=="
     },
     "xtend@4.0.2": {
       "integrity": "sha512-LKYU1iAXJXUgAXn9URjiu+MWhyUXHsvfp7mcuYm9dSUKK0/CjtrUwFAxD82/mCWbtLsGjFIad0wIsod4zrTAEQ=="
@@ -1043,7 +1043,7 @@
         "npm:pg@^8.13.1",
         "npm:prisma@7.10.1",
         "npm:typescript@^5.9.3",
-        "npm:ws@8.22.2",
+        "npm:ws@8.23.0",
         "npm:zod@^4.6.6"
       ]
     }

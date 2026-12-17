@@ -61,9 +61,9 @@ app.use(
       // 安全加固（W8）：无 Origin 属同源/服务端调用，CORS 本不适用——不再回退通配符放行
       if (!origin) return '';
       // Figma Make 预览域（后缀白名单，限定 https 子域）与本地开发
+      // （2026-12 Supabase 清退：.supabase.co 允许项已移除——无账号无服务）
       if (
         origin.endsWith('.figma.site') ||
-        origin.endsWith('.supabase.co') ||
         origin.startsWith('http://localhost:')
       ) {
         return origin;
