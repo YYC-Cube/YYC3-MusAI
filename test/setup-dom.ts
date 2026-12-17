@@ -31,8 +31,34 @@ if (typeof window !== 'undefined') {
   }
 
   if (!('ResizeObserver' in window)) {
+    // recharts 3 依赖 ResizeObserver 观察容器尺寸：jsdom 缺失时若 observe 为空实现，
+    // 图表容器永远量得 0x0 而不渲染——观察即以 600x300 触发一次回调供图表布局
     class ResizeObserverMock {
-      observe() {}
+      private cb: ResizeObserverCallback
+      constructor(cb: ResizeObserverCallback) {
+        this.cb = cb
+      }
+      observe(el: Element) {
+        this.cb(
+          [
+            {
+              target: el,
+              contentRect: {
+                width: 600,
+                height: 300,
+                x: 0,
+                y: 0,
+                top: 0,
+                left: 0,
+                bottom: 300,
+                right: 600,
+                toJSON: () => ({}),
+              },
+            } as ResizeObserverEntry,
+          ],
+          this as unknown as ResizeObserver,
+        )
+      }
       unobserve() {}
       disconnect() {}
     }

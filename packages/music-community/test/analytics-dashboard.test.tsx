@@ -60,7 +60,23 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AnalyticsData, LeaderboardEntry } from '@yyc3/music-data'
 import { AnalyticsDashboard } from '../src'
 
-// recharts ResponsiveContainer 需要 getBoundingClientRect 返回非零尺寸才会渲染子图表
+// recharts 3：尺寸测量读 offsetWidth（jsdom 无布局恒 0）→ 百分比容器不渲染。
+// 以固定尺寸直渲子图表，绕过测量（全局 RO stub 不够——measure 仍读 offsetWidth）
+vi.mock('recharts', async (importOriginal) => {
+  const orig = await importOriginal<typeof import('recharts')>()
+  const React = await import('react')
+  return {
+    ...orig,
+    ResponsiveContainer: (props: any) => {
+      const child = Array.isArray(props.children) ? props.children[0] : props.children
+      if (!child) return null
+      return React.cloneElement(child, { width: 600, height: 300 })
+    },
+  }
+})
+
+// getBoundingClientRect mock 保留（轴刻度防重叠计算用）；
+// ResizeObserver 由共享 test/setup-dom.ts 全局 stub（observe 即触发 600x300）
 beforeEach(() => {
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
     this: Element

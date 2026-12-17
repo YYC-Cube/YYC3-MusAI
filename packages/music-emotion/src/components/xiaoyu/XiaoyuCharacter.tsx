@@ -13,7 +13,8 @@
  */
 
 import { motion } from 'framer-motion';
-import Lottie from 'lottie-react';
+// lottie-react 3：默认导出移除，改具名 Lottie（dependabot #16 吸收适配）
+import { Lottie } from 'lottie-react';
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { XiaoyuEmotionType } from '../../types/Xiaoyu.types';
@@ -164,9 +165,9 @@ const XiaoyuCharacter: React.FC<XiaoyuCharacterProps> = ({
       transition={{ duration: 0.3 }}
     >
       <Lottie
-        animationData={resolvedData}
-        loop={true}
-        autoplay={true}
+        src={resolvedData as object}
+        loop
+        autoplay
         style={{ width: '100%', height: 'auto' }}
       />
     </XiaoyuWrapper>

@@ -46,11 +46,12 @@ import React from 'react'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { XiaoyuCharacter } from '../src'
 
+// lottie-react 3：具名 Lottie 导出 + src prop（跟随运行时适配）
 vi.mock('lottie-react', () => ({
-  default: (props: any) =>
+  Lottie: (props: any) =>
     React.createElement('div', {
       'data-testid': 'lottie',
-      'data-animation': JSON.stringify(props.animationData),
+      'data-animation': JSON.stringify(props.src),
       'data-loop': String(props.loop),
       'data-autoplay': String(props.autoplay),
     }),

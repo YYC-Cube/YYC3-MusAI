@@ -6,6 +6,21 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 
+// recharts 3：尺寸测量读 offsetWidth（jsdom 无布局恒 0）→ 百分比容器不渲染，
+// 以固定尺寸直渲子图表（与 music-community analytics 测试同法）
+vi.mock('recharts', async (importOriginal) => {
+  const orig = await importOriginal<typeof import('recharts')>()
+  const React = await import('react')
+  return {
+    ...orig,
+    ResponsiveContainer: (props: any) => {
+      const child = Array.isArray(props.children) ? props.children[0] : props.children
+      if (!child) return null
+      return React.cloneElement(child, { width: 600, height: 300 })
+    },
+  }
+})
+
 // RTL 挂载手动清理：源仓 vitest 不依赖 globals auto-cleanup（W7-P2-3 环境自足化）
 afterEach(() => { cleanup() })
 
@@ -537,7 +552,7 @@ describe('DataViz 图表', () => {
     ]
     const { container, rerender } = render(<StarPowerChart data={data} height={180} />)
     expect(screen.getByRole('img', { name: '星力值增长曲线' })).toBeInTheDocument()
-    expect(container.querySelector('.recharts-responsive-container')).not.toBeNull()
+    expect(container.querySelector('.recharts-wrapper')).not.toBeNull()
     rerender(<StarPowerChart data={[{ date: 'Jan', value: 10 }]} lang="en" />)
     expect(screen.getByRole('img', { name: 'Star Power Growth Curve' })).toBeInTheDocument()
   })
@@ -569,7 +584,7 @@ describe('DataViz 图表', () => {
       <PlayStatsChart data={[{ name: '周一', plays: 10, likes: 2 }]} />
     )
     expect(screen.getByRole('img', { name: '播放统计' })).toBeInTheDocument()
-    expect(container.querySelector('.recharts-responsive-container')).not.toBeNull()
+    expect(container.querySelector('.recharts-wrapper')).not.toBeNull()
     rerender(<PlayStatsChart data={[{ name: 'Mon', plays: 10 }]} lang="en" />)
     expect(screen.getByRole('img', { name: 'Play Statistics' })).toBeInTheDocument()
   })
@@ -594,7 +609,7 @@ describe('DataViz 图表', () => {
   it('SparklineChart 支持关闭圆点', () => {
     const { container } = render(<SparklineChart data={[1, 2, 3]} showDot={false} color="#000" />)
     expect(screen.getByRole('img', { name: 'Trend' })).toBeInTheDocument()
-    expect(container.querySelector('.recharts-responsive-container')).not.toBeNull()
+    expect(container.querySelector('.recharts-wrapper')).not.toBeNull()
   })
 
   it('StatCard 展示正负变化与迷你趋势线', () => {
