@@ -2,14 +2,14 @@
   <div class="login-shell">
     <section class="brand-panel">
       <div class="brand-inner">
-        <img class="logo" src="/D-Music-icons/logo.svg" alt="M98 品牌标识" />
+        <img class="logo" src="/yyc3-musai/logo.svg" alt="M98 品牌标识" />
         <p class="eyebrow">M98 · ADMIN CONSOLE</p>
         <h1>董小姐音乐宇宙<br />管理后台</h1>
         <p class="brand-copy">
           作品、粉丝、活动与数据的中枢控制台。当前版本已接入鉴权与总览看板，
           后续逐步开放发布、排期与深度分析。
         </p>
-        <img class="banner" src="/D-MusAI.png" alt="M98 音乐宇宙" />
+        <img class="banner" src="/yyc3-musai.png" alt="M98 音乐宇宙" />
       </div>
     </section>
 

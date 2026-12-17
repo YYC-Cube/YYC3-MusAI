@@ -1,43 +1,46 @@
 /**
  * file: sync-assets.js
- * description: 管理后台资产同步 · 将根 public 品牌资产复制到 admin_panel/public
+ * description: 品牌资产治理校验 · yyc3-musai 全局全端 logo 唯一源存在性校验
  * author: YYC³ Team
- * version: v1.0.0
+ * version: v2.0.0
  * created: 2026-11-07
- * updated: 2026-11-07
+ * updated: 2026-12-18
  * status: active
  * tags: [script],[asset],[admin]
  *
- * dependencies: Node.js fs.cpSync（>=16.7）
- * notes: 根 public 为唯一事实源，admin_panel/public 下为生成副本
+ * dependencies: Node.js fs（>=16.7）
+ * notes: 2026-12 品牌收敛——旧 D-Music-icons/D-MusAI.png 已退役，
+ *        全局全端 logo 唯一源 = apps/m98-admin/public/yyc3-musai/（平台图标树 + logo.svg），
+ *        文档图资 = apps/m98-admin/public/yyc3-family.png / yyc3-musai.png（README 顶图/中图）。
+ *        本脚本不再做根 assets 复制，退化为 predev/prebuild 前的存在性守卫。
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// workspace 改造（卷 13 / M4）：品牌资产单源迁至 monorepo 根 assets/m98/public-brand（与 m98-web 共享）
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
-const projectRoot = path.resolve(currentDir, '..', '..');
-const sourceRoot = path.join(projectRoot, 'assets', 'm98', 'public-brand');
 const targetRoot = path.resolve(currentDir, '..', 'public');
 
-const ENTRIES = ['D-Music-icons', 'D-MusAI.png'];
+// 唯一源清单：缺失即告警（不阻塞构建——构建产物不硬依赖全部条目）
+const REQUIRED = [
+  'yyc3-musai/logo.svg',
+  'yyc3-family.png',
+  'yyc3-musai.png',
+];
 
-let copied = 0;
+let missing = 0;
 
-for (const entry of ENTRIES) {
-  const source = path.join(sourceRoot, entry);
+for (const entry of REQUIRED) {
   const target = path.join(targetRoot, entry);
-
-  if (!fs.existsSync(source)) {
-    console.warn(`[admin-assets] 跳过（源不存在）: ${entry}`);
-    continue;
+  if (!fs.existsSync(target)) {
+    console.warn(`[admin-assets] 缺失品牌资产: ${entry}`);
+    missing += 1;
   }
-
-  fs.cpSync(source, target, { recursive: true, force: true });
-  console.log(`[admin-assets] 已同步: ${entry}`);
-  copied += 1;
 }
 
-console.log(`[admin-assets] 完成：同步 ${copied} 项`);
+if (missing > 0) {
+  console.warn(`[admin-assets] 品牌资产校验：${missing} 项缺失（请从 yyc3-musai 全局 logo 包补齐）`);
+} else {
+  console.log('[admin-assets] 品牌资产校验通过（yyc3-musai 唯一源完整）');
+}

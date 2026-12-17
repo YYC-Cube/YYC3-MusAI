@@ -12,6 +12,9 @@
 
 <div align="center">
 
+<!-- 文档顶图：YYC³ 全家福（原尺寸，全局图资唯一源 apps/m98-admin/public/） -->
+![YYC³ AI Family](./apps/m98-admin/public/yyc3-family.png)
+
 ![Version](https://img.shields.io/badge/version-v11.2-blue)
 ![Status](https://img.shields.io/badge/status-active-success)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -47,6 +50,9 @@
 ---
 
 ## 项目简介
+
+<!-- 文档中图：YYC3-MusAI 品牌图（原尺寸） -->
+![YYC3-MusAI](./apps/m98-admin/public/yyc3-musai.png)
 
 YYC3-MusAI 是 YYC³ AI Family 项目中的智能音乐播放器，集成了先进的 AI 功能和现代化的用户体验。项目采用前后端分离架构，支持多种部署方式，提供完整的开发、测试、预发布和生产环境配置。
 
